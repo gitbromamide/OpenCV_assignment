@@ -1,0 +1,32 @@
+Thresholding:
+    Uses:
+        Object detection
+        Image segmentation : partition image into set of pixels
+        Feature extraction
+    Simple
+    Otsu
+    Adaptive
+
+Color spaces:
+    RGB space
+    HSV: hue, saturation, value(brightness)
+    HSL: hue, saturation, luminance
+
+dir(cv): returns list of some words
+
+Image gradients:
+    Sobel derivatives
+
+Feature detection:
+    canny edge detection: edge detection
+        1. use 5*5 gaussian filter to remove noise
+        2. Finding intensity gradient of image
+        3. Non maximum suppression : only those pixels which have local maxima for gradient in direction perpendicular to edge
+        4. Hysteresis thresholding : minval and maxval, above maxval - surely edges, below minval - surely non-edges, in between, to be decided based on connectivity
+    SIFT: scale invariant feature transform
+
+Ramer-Douglas-Peucker Algorithm:
+    decimates a curve into curve of smaller points
+    used in contour approximation
+
+In drawContour function, second argument need []
