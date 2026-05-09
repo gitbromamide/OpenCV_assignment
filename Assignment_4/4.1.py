@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 
-img = cv.imread('images/circle.png',0)
+img = cv.imread('images/triangle.png',0)
 ret,thresh = cv.threshold(img,127,255,0)
 contours,hierarchy = cv.findContours(thresh, 1, 2)
 cnt = contours[0]
@@ -12,7 +12,7 @@ cy = int(M['m01']/M['m00'])
 area = cv.contourArea(cnt)
 perimeter = cv.arcLength(cnt,True) # True for if it is closed, False if just a curve
 
-epsilon = 0.1*perimeter
+epsilon = 0.01*perimeter
 approx = cv.approxPolyDP(cnt,epsilon,True) # Used DP algorithm
 vertices = len(approx)
 print(vertices)
@@ -28,7 +28,8 @@ match vertices:
         print("pentagon")
     case n:
         if n > 8:
-            pass
+            if circularity > 0.85:
+                print("circle")
 
 
 

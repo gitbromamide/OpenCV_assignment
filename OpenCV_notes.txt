@@ -30,3 +30,5 @@ Ramer-Douglas-Peucker Algorithm:
     used in contour approximation
 
 In drawContour function, second argument need []
+
+Haar: feature detection
